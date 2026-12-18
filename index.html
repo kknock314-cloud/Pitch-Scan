@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PitchStats Scanner</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#050608">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="top-nav">
+        <div class="brand">
+            <div class="logo-badge">PS</div>
+            <div>
+                <h1>PITCHSTATS SCANNER</h1>
+                <div class="brand-sub" id="authStatusText">Personal Cricket OCR &amp; Auto-Sync</div>
+            </div>
+        </div>
+        <button type="button" class="sync-pill" id="headerSyncPill" title="Sync status">
+            <span class="dot"></span>
+            <span id="headerSyncLabel">Not Linked</span>
+        </button>
+    </header>
+
+    <main class="container">
+        <!-- =============================================================== -->
+        <!-- TAB 1: SCAN & IMAGE PREPROCESSOR                                -->
+        <!-- =============================================================== -->
+        <section class="tab-panel active" id="panelScan">
+            <div class="card card-gold">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">STEP 1 • CAPTURE OR UPLOAD</div>
+                        <div class="card-title">Cricket Scorecard Screenshots</div>
+                    </div>
+                    <span id="ssCountBadge" class="tier-badge tier-MANUAL">0 images</span>
+                </div>
+
+                <input type="file" id="cameraInput" accept="image/*" capture="environment" style="display:none;">
+                <input type="file" id="galleryInput" accept="image/*" multiple style="display:none;">
+
+                <div class="capture-grid">
+                    <button type="button" class="capture-btn" id="btnCameraCapture">
+                        <span class="ico">📸</span>
+                        <span>Camera Capture</span>
+                        <small>Take scorecard photo</small>
+                    </button>
+                    <button type="button" class="capture-btn" id="btnGalleryUpload">
+                        <span class="ico">🖼️</span>
+                        <span>Upload Screenshots</span>
+                        <small>Single or multi-SS merge</small>
+                    </button>
+                </div>
+
+                <div id="imageWorkspace" style="display:none; margin-top:12px;">
+                    <div class="ss-strip" id="ssStrip"></div>
+
+                    <div class="editor-canvas-wrap">
+                        <canvas id="previewCanvas"></canvas>
+                    </div>
+
+                    <div class="toolbar-row">
+                        <button type="button" class="chip-btn" id="btnRotateLeft">↺ -90°</button>
+                        <button type="button" class="chip-btn" id="btnRotateRight">↻ +90°</button>
+                        <button type="button" class="chip-btn active" data-preset="auto">Auto Enhance</button>
+                        <button type="button" class="chip-btn" data-preset="dark_ui">Dark UI Invert</button>
+                        <button type="button" class="chip-btn" data-preset="light_ui">Light UI</button>
+                        <button type="button" class="chip-btn" data-preset="high_contrast">High Contrast</button>
+                        <button type="button" class="chip-btn" id="btnResetImage">Reset</button>
+                    </div>
+
+                    <div class="grid-2" style="margin-top:10px;">
+                        <div class="field">
+                            <label>Crop Top: <span id="lblCropTop">0%</span></label>
+                            <input type="range" id="cropTop" min="0" max="45" value="0">
+                        </div>
+                        <div class="field">
+                            <label>Crop Bottom: <span id="lblCropBottom">0%</span></label>
+                            <input type="range" id="cropBottom" min="0" max="45" value="0">
+                        </div>
+                        <div class="field">
+                            <label>Crop Left: <span id="lblCropLeft">0%</span></label>
+                            <input type="range" id="cropLeft" min="0" max="30" value="0">
+                        </div>
+                        <div class="field">
+                            <label>Crop Right: <span id="lblCropRight">0%</span></label>
+                            <input type="range" id="cropRight" min="0" max="30" value="0">
+                        </div>
+                    </div>
+                    <div class="field" style="margin-top:6px;">
+                        <label>Contrast Boost: <span id="lblContrast">28</span></label>
+                        <input type="range" id="contrastSlider" min="-20" max="75" value="28">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">STEP 2 • MATCH &amp; INNINGS CONTEXT (OPTIONAL AUTO-DETECT)</div>
+                        <div class="card-title">Target Match Identification</div>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Innings</label>
+                        <select id="ctxInnings">
+                            <option value="">Auto-Detect (1st / 2nd)</option>
+                            <option value="1">1st Innings</option>
+                            <option value="2">2nd Innings</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Format</label>
+                        <select id="ctxFormat">
+                            <option value="T20">T20</option>
+                            <option value="ODI">ODI</option>
+                            <option value="T10">T10</option>
+                            <option value="Test">Test</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Batting Team (Optional)</label>
+                        <input type="text" id="ctxBattingTeam" placeholder="Auto or e.g. MI">
+                    </div>
+                    <div class="field">
+                        <label>Bowling Team (Optional)</label>
+                        <input type="text" id="ctxBowlingTeam" placeholder="Auto or e.g. CSK">
+                    </div>
+                    <div class="field">
+                        <label>League / Series</label>
+                        <input type="text" id="ctxLeague" placeholder="e.g. IPL 2026">
+                    </div>
+                    <div class="field">
+                        <label>Match No.</label>
+                        <input type="text" id="ctxMatchNo" placeholder="e.g. 14">
+                    </div>
+                </div>
+                <div class="field" style="margin-top:8px;">
+                    <label>Link Existing Match (Optional)</label>
+                    <select id="ctxExistingMatch">
+                        <option value="">Create / Match Automatically by Teams &amp; Match #</option>
+                    </select>
+                </div>
+
+                <button type="button" class="btn-primary" id="btnRunScan" style="margin-top:12px;" disabled>
+                    ⚡ Scan, Validate &amp; Auto-Sync
+                </button>
+            </div>
+
+            <div class="card" id="processingCard" style="display:none;">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">LIVE PIPELINE</div>
+                        <div class="card-title">Processing &amp; Sync Status</div>
+                    </div>
+                    <span id="pipelineOverallBadge" class="tier-badge tier-MANUAL">Running</span>
+                </div>
+                <div class="pipeline-box" id="pipelineSteps"></div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: REVIEW & VERIFICATION                                    -->
+        <!-- =============================================================== -->
+        <section class="tab-panel" id="panelReview">
+            <div class="card" id="reviewEmptyCard">
+                <div class="empty-msg">No scanned scorecard loaded yet. Upload a screenshot on the Scan tab to extract and verify statistics.</div>
+            </div>
+
+            <div id="reviewContent" style="display:none; flex-direction:column; gap:12px;">
+                <div class="card card-gold">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-kicker" id="revSyncLabel">VALIDATION RESULT</div>
+                            <div class="card-title" id="revMatchHeadline">Match Scorecard</div>
+                        </div>
+                        <span id="revTierBadge" class="tier-badge tier-LOW">LOW</span>
+                    </div>
+                    <div class="grid-3" id="revSummaryMeta"></div>
+                    <div id="revActionBar" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-kicker">10-LAYER ACCURACY CHECKS</div>
+                            <div class="card-title">Validation Report</div>
+                        </div>
+                        <span id="revConfPct" style="font-size:12px; font-weight:800; color:var(--gold);">0%</span>
+                    </div>
+                    <div class="check-list" id="revChecksList"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-kicker">MATCH &amp; INNINGS TOTALS</div>
+                            <div class="card-title">Metadata &amp; Extras</div>
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="field"><label>Batting Team</label><input type="text" id="edBatTeam"></div>
+                        <div class="field"><label>Bowling Team</label><input type="text" id="edBowlTeam"></div>
+                        <div class="field"><label>Innings #</label>
+                            <select id="edInningsNum">
+                                <option value="1">1st Innings</option>
+                                <option value="2">2nd Innings</option>
+                            </select>
+                        </div>
+                        <div class="field"><label>Total Score (Runs)</label><input type="number" id="edTotalRuns" min="0"></div>
+                        <div class="field"><label>Total Wickets</label><input type="number" id="edTotalWkts" min="0" max="10"></div>
+                        <div class="field"><label>Overs Completed</label><input type="text" id="edTotalOvers" placeholder="20.0"></div>
+                        <div class="field"><label>Extras Total</label><input type="number" id="edExtrasTotal" min="0"></div>
+                        <div class="field"><label>Match No.</label><input type="text" id="edMatchNo"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-kicker">BATTING TABLE (EXACT ORDER)</div>
+                            <div class="card-title">Batters <span id="revBatCount" class="badge-count">0</span></div>
+                        </div>
+                        <button type="button" class="btn-secondary" id="btnAddReviewBatter">+ Batter</button>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="edit-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th><th>Player</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th><th>Status</th><th>Dismissal / Bowler</th><th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="revBattersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <div class="card-kicker">BOWLING TABLE (EXACT ORDER)</div>
+                            <div class="card-title">Bowlers <span id="revBowlCount" class="badge-count">0</span></div>
+                        </div>
+                        <button type="button" class="btn-secondary" id="btnAddReviewBowler">+ Bowler</button>
+                    </div>
+                    <div class="table-scroll">
+                        <table class="edit-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th><th>WD</th><th>NB</th><th>Type</th><th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="revBowlersBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: HISTORY, QUEUE & CONFLICTS                               -->
+        <!-- =============================================================== -->
+        <section class="tab-panel" id="panelHistory">
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">SYNC ENGINE STATUS</div>
+                        <div class="card-title">Pending Queue &amp; Last Sync</div>
+                    </div>
+                    <button type="button" class="btn-secondary" id="btnRetryQueue">↻ Retry Queue</button>
+                </div>
+                <div class="history-meta" style="margin-bottom:8px;">
+                    <span id="lblLastSync">Last sync: Never</span>
+                    <span id="lblQueueCount">Pending: 0</span>
+                </div>
+                <div id="pendingQueueList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <div class="card" id="conflictsCard" style="display:none; border-color:rgba(251,191,36,0.45);">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">PROTECTED RECORDS</div>
+                        <div class="card-title">Sync Conflicts (Action Required)</div>
+                    </div>
+                </div>
+                <div id="conflictsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">AUDIT TRAIL</div>
+                        <div class="card-title">Scan History</div>
+                    </div>
+                    <button type="button" class="btn-secondary" id="btnRefreshHistory">Refresh</button>
+                </div>
+                <div id="scanHistoryList" style="display:flex; flex-direction:column; gap:8px;"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">DIAGNOSTICS</div>
+                        <div class="card-title">Error Log</div>
+                    </div>
+                </div>
+                <div id="errorLogList" style="display:flex; flex-direction:column; gap:6px;"></div>
+            </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: SETTINGS & SUPABASE AUTH                                 -->
+        <!-- =============================================================== -->
+        <section class="tab-panel" id="panelSettings">
+            <div class="card card-gold">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">SECURE BACKEND CONNECTION</div>
+                        <div class="card-title">Supabase Configuration (Anon Key Only)</div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Supabase Project URL</label>
+                    <input type="url" id="cfgSupabaseUrl" placeholder="https://your-project-ref.supabase.co">
+                </div>
+                <div class="field" style="margin-top:8px;">
+                    <label>Supabase Public Anon Key (NEVER paste service_role key)</label>
+                    <input type="password" id="cfgSupabaseAnonKey" placeholder="eyJhbGciOi...">
+                </div>
+                <div class="grid-2" style="margin-top:8px;">
+                    <label style="display:flex; align-items:center; gap:7px; font-size:12px; color:var(--text);">
+                        <input type="checkbox" id="cfgAutoSync" checked style="width:16px; height:16px; accent-color:var(--gold);">
+                        <span>Auto-sync HIGH confidence</span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:7px; font-size:12px; color:var(--text);">
+                        <input type="checkbox" id="cfgUseEdgeFn" style="width:16px; height:16px; accent-color:var(--gold);">
+                        <span>Use Edge Function endpoint</span>
+                    </label>
+                </div>
+                <button type="button" class="btn-primary" id="btnSaveConfig" style="margin-top:12px;">Save Backend Config</button>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">PERSONAL ACCOUNT (RLS PROTECTED)</div>
+                        <div class="card-title">Supabase Authentication</div>
+                    </div>
+                </div>
+                <div id="authSignedOutView">
+                    <div class="field"><label>Email</label><input type="email" id="authEmail" placeholder="you@example.com"></div>
+                    <div class="field" style="margin-top:8px;"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••"></div>
+                    <div class="grid-2" style="margin-top:10px;">
+                        <button type="button" class="btn-primary" id="btnSignIn">Sign In</button>
+                        <button type="button" class="btn-secondary" id="btnSignUp">Create Personal Account</button>
+                    </div>
+                </div>
+                <div id="authSignedInView" style="display:none;">
+                    <div style="font-size:12.5px; color:var(--emerald); font-weight:700; margin-bottom:10px;" id="signedInEmailLabel">Signed in</div>
+                    <button type="button" class="btn-danger" id="btnSignOut">Sign Out</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-head">
+                    <div>
+                        <div class="card-kicker">VALIDATION ENGINE CALIBRATION</div>
+                        <div class="card-title">Configurable Confidence Thresholds</div>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>HIGH Auto-Sync Min (0.70–0.99)</label>
+                        <input type="number" step="0.01" min="0.70" max="0.99" id="thHighMin">
+                    </div>
+                    <div class="field">
+                        <label>MEDIUM Hold Min (0.50–0.90)</label>
+                        <input type="number" step="0.01" min="0.50" max="0.90" id="thMedMin">
+                    </div>
+                    <div class="field">
+                        <label>Min Row OCR for HIGH</label>
+                        <input type="number" step="0.01" min="0.50" max="0.98" id="thMinRow">
+                    </div>
+                    <div class="field">
+                        <label>Strike Rate Tolerance</label>
+                        <input type="number" step="0.05" min="0.05" max="2.0" id="thSrTol">
+                    </div>
+                </div>
+                <button type="button" class="btn-secondary" id="btnSaveThresholds" style="margin-top:10px; width:100%;">Save Thresholds</button>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-nav">
+        <button type="button" class="nav-btn active" data-tab="panelScan"><span class="nav-ico">📷</span><span>Scan</span></button>
+        <button type="button" class="nav-btn" data-tab="panelReview"><span class="nav-ico">✅</span><span>Verify</span></button>
+        <button type="button" class="nav-btn" data-tab="panelHistory"><span class="nav-ico">🔄</span><span>History</span></button>
+        <button type="button" class="nav-btn" data-tab="panelSettings"><span class="nav-ico">⚙️</span><span>Settings</span></button>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module" src="./js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').then((r) => r.update()).catch(() => {});
+            });
+        }
+    </script>
+</body>
+</html>
