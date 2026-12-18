@@ -371,8 +371,16 @@ export async function flushPendingSyncQueue(onProgress = () => {}) {
         } catch (err) {
             appendErrorLog(`retry:${item.dedupKey}`, err?.message || 'Retry failed');
             if ((item.attempts || 0) >= maxRetries) {
-                // Keep in queue for manual retry rather than dropping data silently
-                item.lastError = `Paused after ${item.attempts} attempts: ${err?.message || 'error'}`;
+                // Persist paused state to localStorage for manual retry rather than dropping data silently
+                const curQ = getPendingQueue();
+                const idx = curQ.findIndex((x) => x.dedupKey === item.dedupKey);
+                if (idx >= 0) {
+                    curQ[idx] = {
+                        ...curQ[idx],
+                        lastError: `Paused after ${item.attempts} attempts: ${err?.message || 'error'}`
+                    };
+                    writeJson(QUEUE_KEY, curQ);
+                }
             } else {
                 enqueuePendingSync(item.payload, item.forceOverwrite, err?.message);
             }

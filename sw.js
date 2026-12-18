@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pitchstats-scanner-v1';
+const CACHE_NAME = 'pitchstats-scanner-v2';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -6,14 +6,14 @@ const PRECACHE_ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './js/config.js',
-  './js/image-processor.js',
-  './js/ocr-engine.js',
-  './js/cricket-parser.js',
-  './js/validator.js',
-  './js/supabase-client.js',
-  './js/sync-engine.js',
-  './js/app.js'
+  './config.js',
+  './image-processor.js',
+  './ocr-engine.js',
+  './cricket-parser.js',
+  './validator.js',
+  './supabase-client.js',
+  './sync-engine.js',
+  './app.js'
 ];
 
 self.addEventListener('install', (event) => {
