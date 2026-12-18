@@ -1,19 +1,13 @@
-const CACHE_NAME = 'pitchstats-scanner-v2';
+const CACHE_NAME = 'pitchstats-v94';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
-  './styles.css',
-  './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './config.js',
-  './image-processor.js',
-  './ocr-engine.js',
-  './cricket-parser.js',
-  './validator.js',
-  './supabase-client.js',
-  './sync-engine.js',
-  './app.js'
+  './ai-dashboard.js',
+  './ai-engine.js',
+  './pitch-intelligence.js',
+  './pitch-report-ui.js',
+  './scanner-sync-adapter.js',
+  './manifest.json'
 ];
 
 self.addEventListener('install', (event) => {
@@ -27,25 +21,37 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(
+        keys.map((key) => {
+          if (key !== CACHE_NAME) {
+            return caches.delete(key);
+          }
+        })
+      ))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) return;
+  if (
+    event.request.method !== 'GET' ||
+    !event.request.url.startsWith(self.location.origin)
+  ) {
+    return;
+  }
+
   const url = new URL(event.request.url);
-  const isCode = url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname === '/';
+  const isCode = url.pathname.endsWith('.html') || url.pathname.endsWith('.js') || url.pathname === '/';
 
   if (isCode) {
     event.respondWith(
       fetch(event.request)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
           }
-          return res;
+          return response;
         })
         .catch(() => caches.match(event.request))
     );
@@ -53,6 +59,19 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    caches.match(event.request).then((cached) => {
+      const fetchPromise = fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, clone);
+            });
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || fetchPromise;
+    })
   );
 });
