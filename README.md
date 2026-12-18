@@ -1,12 +1,19 @@
-# PitchStats Scanner PWA
+# Offline OCR Assets (`vendor/ocr/`)
 
-Standalone mobile-first Cricket Scorecard OCR & Auto-Sync PWA built for **PitchStats Pro**.
+PitchStats Pro's upgraded Cricket OCR Engine runs **100% locally in your browser** using **Tesseract.js v5.1.1 (WASM + LSTM `eng.traineddata.gz`)** with zero cloud OCR APIs.
 
-## Quick Setup (Phone Friendly)
-1. **Supabase SQL**: Open Supabase SQL Editor, paste `supabase/migrations/001_pitchstats_scanner.sql`, and click **Run**.
-2. **Supabase Auth**: Enable Email/Password provider in Authentication -> Providers. Copy your **Project URL** and **Public Anon Key** (NEVER copy `service_role`).
-3. **Host Scanner**: Upload all files in this folder to a GitHub repo and enable **GitHub Pages** (or drop on Netlify).
-4. **Install PWA**: Open the HTTPS URL in Chrome on Android -> ⋮ menu -> **Add to Home screen / Install app**.
-5. **Connect Both Apps**:
-   - In **PitchStats Scanner -> Settings**, enter Supabase Project URL + Public Anon Key and sign in.
-   - In **PitchStats Pro -> 📡 Sync**, enter the same Supabase URL + Public Anon Key, sign in with the same account, and tap **Link Matches** once.
+## Option A — 1-Tap In-App Cache (Zero Setup, Works on Netlify Drop & Mobile)
+1. Deploy this project as-is.
+2. Open any match → **🏏 Players** → tap **📥 Cache Offline Pack (~12MB)** once while online.
+3. The badge turns green (**Offline Ready (Cached Pack)**) — scanning then works completely offline in Airplane Mode.
+
+## Option B — Commit Local Binaries Directly into `vendor/ocr/` (From GitHub Mobile, No PC Needed)
+1. Push this project to your GitHub repository.
+2. Open the **Actions** tab → select **Bundle Offline OCR Assets** → tap **Run workflow**.
+3. GitHub automatically downloads and commits these exact files into `vendor/ocr/`:
+   - `vendor/ocr/tesseract.min.js`
+   - `vendor/ocr/worker.min.js`
+   - `vendor/ocr/tesseract-core-simd-lstm.wasm.js`
+   - `vendor/ocr/tesseract-core-lstm.wasm.js`
+   - `vendor/ocr/lang-data/eng.traineddata.gz`
+4. Or run `bash vendor/ocr/fetch-offline-ocr-assets.sh` locally.

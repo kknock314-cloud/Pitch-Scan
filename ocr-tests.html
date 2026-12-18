@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PitchStats Pro — Cricket OCR Test Suite</title>
+    <style>
+        body { background: #050608; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; padding: 16px; max-width: 780px; margin: 0 auto; }
+        h1 { color: #facc15; font-size: 19px; margin-bottom: 6px; }
+        p { color: #9ca3af; font-size: 12.5px; margin-bottom: 14px; }
+        .bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        button { background: linear-gradient(135deg, #facc15, #eab308); color: #090a0d; border: none; border-radius: 10px; padding: 9px 14px; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+        button.sec { background: rgba(255,255,255,0.08); color: #fde047; border: 1px solid rgba(250,204,21,0.35); }
+        .card { background: #101218; border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+        .pass { border-left: 3px solid #4ade80; }
+        .fail { border-left: 3px solid #ef4444; }
+        .meta { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 8px; }
+        th, td { text-align: left; padding: 7px 6px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        th { color: #facc15; font-size: 10px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <h1>🏏 PitchStats Pro — Cricket OCR Test & Accuracy Suite</h1>
+    <p>Runs deterministic cricket layout/validation tests immediately and optional live Tesseract OCR benchmarks against the 6 bundled fixture screenshots in <code>tests/fixtures/</code>.</p>
+    <div class="bar">
+        <button id="runUnitBtn">▶ Run Parser & Validation Tests</button>
+        <button id="runLiveBtn" class="sec">📷 Run Live Offline OCR Fixture Benchmark (6 Screenshots)</button>
+    </div>
+    <div id="statusBox" class="meta" style="margin-bottom:10px;">Ready.</div>
+    <div id="unitOut"></div>
+    <div id="liveOut"></div>
+
+    <script type="module">
+        import { runDeterministicSuite, runLiveImageFixtureBenchmark } from './ocr-test-suite.js';
+
+        const statusBox = document.getElementById('statusBox');
+        const unitOut = document.getElementById('unitOut');
+        const liveOut = document.getElementById('liveOut');
+
+        async function execUnit() {
+            const report = await runDeterministicSuite();
+            const s = report.summary;
+            statusBox.textContent = `Unit suite: ${s.passed}/${s.total} passed • Field Acc: ${s.fieldAccuracyPct}% • Name Acc: ${s.playerNameAccuracyPct}% • Role Acc: ${s.roleClassificationPct}%`;
+            unitOut.innerHTML = report.results.map(r => `
+                <div class="card ${r.pass ? 'pass' : 'fail'}">
+                    <strong>${r.pass ? '✓' : '✗'} ${r.name}</strong>
+                    <div class="meta">${r.detail}</div>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('runUnitBtn').addEventListener('click', execUnit);
+        document.getElementById('runLiveBtn').addEventListener('click', async () => {
+            try {
+                const rows = await runLiveImageFixtureBenchmark(msg => { statusBox.textContent = msg; });
+                statusBox.textContent = `Live OCR fixture benchmark completed across ${rows.length} screenshots.`;
+                liveOut.innerHTML = `<div class="card"><strong>Live OCR Fixture Benchmark</strong><table>
+                    <thead><tr><th>Fixture</th><th>Theme</th><th>Sharp</th><th>Batters</th><th>Bowlers</th><th>High Tier</th><th>Time</th></tr></thead>
+                    <tbody>${rows.map(r => `<tr>
+                        <td>${r.file}</td><td>${r.detectedTheme} ${r.themeOk ? '✓' : '✗'}</td><td>${r.sharpness}</td>
+                        <td>${r.gotBat}/${r.expectedBat}</td><td>${r.gotBowl}/${r.expectedBowl}</td>
+                        <td>${r.highTierRows}</td><td>${r.durationMs}ms</td>
+                    </tr>`).join('')}</tbody>
+                </table></div>`;
+            } catch (err) {
+                statusBox.textContent = 'Live OCR benchmark error: ' + err.message;
+            }
+        });
+
+        execUnit();
+    </script>
+</body>
+</html>

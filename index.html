@@ -3001,6 +3001,54 @@
             flex: 1;
             min-width: 140px;
         }
+        .ocr-offline-row { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding-top: 6px; margin-top: 2px; border-top: 1px dashed rgba(255, 255, 255, 0.08); flex-wrap: wrap; }
+        .ocr-offline-pill { font-size: 9.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px; letter-spacing: 0.3px; }
+        .ocr-offline-pill.is-ready { background: rgba(34, 197, 94, 0.16); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.36); }
+        .ocr-offline-pill.is-needed { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.38); }
+        .ocr-rev-panel { margin-bottom: 10px; background: rgba(9, 13, 20, 0.92); border: 1px solid rgba(250, 204, 21, 0.35); border-radius: 12px; padding: 10px; }
+        .ocr-rev-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 7px; }
+        .ocr-rev-title { font-size: 11.5px; font-weight: 800; color: #facc15; letter-spacing: 0.3px; }
+        .ocr-rev-counts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+        .ocr-cnt-chip { font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+        .ocr-cnt-chip.is-high { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
+        .ocr-cnt-chip.is-med { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
+        .ocr-cnt-chip.is-low { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+        .ocr-cnt-chip.is-meta { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+        .ocr-rev-close { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.06); color: #9ca3af; font-size: 15px; cursor: pointer; line-height: 1; }
+        .ocr-rev-info { font-size: 10.5px; color: #cbd5e1; margin-bottom: 8px; line-height: 1.35; }
+        .ocr-rev-sec-h { font-size: 10px; font-weight: 800; text-transform: uppercase; color: #fde047; letter-spacing: 0.4px; margin-bottom: 5px; }
+        .ocr-rev-list { display: flex; flex-direction: column; gap: 7px; max-height: 260px; overflow-y: auto; padding-right: 2px; }
+        .ocr-rev-card { background: rgba(16, 22, 34, 0.94); border: 1px solid rgba(255, 255, 255, 0.09); border-left: 3px solid #4ade80; border-radius: 9px; padding: 8px; display: flex; flex-direction: column; gap: 5px; }
+        .ocr-rev-card.ocr-tier-med { border-left-color: #fbbf24; }
+        .ocr-rev-card.ocr-tier-low { border-left-color: #ef4444; background: rgba(45, 16, 20, 0.55); }
+        .ocr-rev-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+        .ocr-rev-chk { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+        .ocr-rev-chk input[type="checkbox"] { width: 14px; height: 14px; accent-color: #facc15; }
+        .ocr-tier-badge { font-size: 8.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
+        .ocr-tier-badge.ocr-tier-high { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        .ocr-tier-badge.ocr-tier-med { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+        .ocr-tier-badge.ocr-tier-low { background: rgba(239, 68, 68, 0.24); color: #fca5a5; }
+        .ocr-rev-sr { font-size: 10.5px; color: #cbd5e1; }
+        .ocr-rev-sr strong { color: #facc15; }
+        .ocr-rev-vics { font-size: 9.5px; color: #fde68a; }
+        .ocr-rev-dism { width: auto; padding: 3px 6px; font-size: 10px; border-radius: 6px; background: #07080b; color: #e2e8f0; }
+        .ocr-rev-name-row input { padding: 6px 8px; font-size: 12px; border-radius: 7px; }
+        .ocr-rev-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        .ocr-rev-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+        .ocr-rev-grid-4 label, .ocr-rev-grid-6 label { display: flex; flex-direction: column; gap: 2px; font-size: 8.5px; color: #94a3b8; text-transform: uppercase; font-weight: 700; }
+        .ocr-rev-grid-4 input, .ocr-rev-grid-6 input { padding: 5px 3px; font-size: 11.5px; text-align: center; border-radius: 6px; }
+        input.ocr-tier-med { border-color: rgba(251, 191, 36, 0.65) !important; }
+        input.ocr-tier-low { border-color: rgba(239, 68, 68, 0.85) !important; background: rgba(127, 29, 29, 0.24) !important; }
+        .ocr-sugg-row { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 9.5px; color: #fde68a; }
+        .ocr-sugg-chip { background: rgba(250, 204, 21, 0.14); border: 1px solid rgba(250, 204, 21, 0.42); color: #fef08a; font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; cursor: pointer; }
+        .ocr-rev-sub { font-size: 9.5px; color: #94a3b8; }
+        .ocr-rev-warn { background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(248, 113, 113, 0.3); color: #fecaca; border-radius: 7px; padding: 5px 7px; font-size: 9.8px; line-height: 1.35; }
+        .ocr-rev-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+        .ocr-dbg-wrap { margin-top: 8px; max-height: 210px; overflow-y: auto; background: #050608; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; padding: 7px; font-size: 9.5px; color: #cbd5e1; }
+        .ocr-dbg-meta { color: #7dd3fc; margin-bottom: 4px; }
+        .ocr-dbg-pass-h { color: #fde047; font-weight: 700; margin-top: 5px; }
+        .ocr-dbg-wrap pre { white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; color: #94a3b8; margin-top: 3px; background: rgba(255, 255, 255, 0.03); padding: 4px; border-radius: 5px; }
+        .crex-extras-pill { font-size: 9px; color: #fde68a; background: rgba(250, 204, 21, 0.12); border: 1px solid rgba(250, 204, 21, 0.28); padding: 1px 6px; border-radius: 999px; }
     </style>
 </head>
 <body>
@@ -3009,10 +3057,7 @@
             <div class="circle-logo">Ps</div>
             <h1>PITCHSTATS PRO</h1>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-            <button id="scannerSyncBtn" class="btn-outline" style="border-color:rgba(56,189,248,0.4);color:#38bdf8;background:rgba(56,189,248,0.1);" title="PitchStats Scanner Sync">📡 Sync</button>
-            <button id="authBtn" class="btn-outline">Admin Login</button>
-        </div>
+        <button id="authBtn" class="btn-outline">Admin Login</button>
     </header>
 
     <main class="container">
@@ -3327,9 +3372,25 @@
 
             <div class="ocr-scan-bar">
                 <input type="file" id="ocrMultiSsInput" accept="image/*" multiple style="display:none;">
-                <button type="button" class="ocr-scan-btn" id="ocrScanTriggerBtn">📷 Scan SS (No Save)</button>
-                <span class="ocr-scan-status" id="ocrScanStatus">Free OCR • Memory only (SS never stored) • Multi-SS order merge</span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <button type="button" class="ocr-scan-btn" id="ocrScanTriggerBtn">📷 Scan SS (Offline OCR)</button>
+                    <select id="ocrScanMode" style="width:auto;padding:6px 9px;font-size:11px;font-weight:800;border-radius:9px;background:#090d14;color:#fde047;border:1px solid rgba(250,204,21,0.4);">
+                        <option value="auto">Auto (Bat + Bowl)</option>
+                        <option value="bat">Bat Only</option>
+                        <option value="bowl">Bowl Only</option>
+                    </select>
+                </div>
+                <div style="display:flex;gap:5px;align-items:center;">
+                    <button type="button" class="pr-btn-secondary" id="ocrReviewLastBtn" style="display:none;padding:5px 8px;font-size:10px;">Review / Debug</button>
+                    <button type="button" class="pr-btn-secondary" id="ocrClearCurrentInnBtn" style="padding:5px 9px;font-size:10.5px;">Clear Inn</button>
+                </div>
+                <span class="ocr-scan-status" id="ocrScanStatus">Cricket-Aware Offline OCR • Multi-pass validation • Memory only</span>
+                <div class="ocr-offline-row">
+                    <span class="ocr-offline-pill is-needed" id="ocrOfflineBadge">Checking offline OCR pack...</span>
+                    <button type="button" class="pr-btn-secondary" id="ocrDownloadOfflineBtn" style="display:none;padding:4px 9px;font-size:10px;color:#fde047;border-color:rgba(250,204,21,0.38);">📥 Cache Offline Pack (~12MB)</button>
+                </div>
             </div>
+            <div id="ocrReviewDrawer" style="display:none;"></div>
 
             <!-- 1st Innings Full Scorecard -->
             <div id="pscPane1">
@@ -3626,46 +3687,6 @@
         </div>
     </div>
 
-    <!-- PitchStats Scanner Supabase Sync Modal -->
-    <div class="modal-overlay" id="scannerSyncModal" style="z-index: 10000;">
-        <div class="modal-card" style="max-width:400px;">
-            <div class="modal-top">
-                <h3>📡 PitchStats Scanner Sync</h3>
-                <button type="button" class="modal-close" id="closeScannerSyncBtn">&times;</button>
-            </div>
-            <div id="psSyncStatusBanner" style="font-size:11.5px;color:#cbd5e1;background:rgba(7,8,11,0.72);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:9px 11px;margin-bottom:10px;">
-                Configure your personal Supabase project to receive verified scorecards from PitchStats Scanner automatically.
-            </div>
-            <div class="form-group full-width">
-                <label>Supabase Project URL</label>
-                <input type="text" id="psSyncUrl" placeholder="https://your-project-ref.supabase.co">
-            </div>
-            <div class="form-group full-width" style="margin-top:8px;">
-                <label>Supabase Public Anon Key</label>
-                <input type="password" id="psSyncKey" placeholder="eyJhbGciOi...">
-            </div>
-            <div style="display:flex;gap:8px;margin-top:10px;">
-                <button type="button" class="btn-primary" id="psSyncSaveCfgBtn" style="padding:9px;">Save Config</button>
-                <button type="button" class="btn-outline" id="psSyncPullBtn" style="border-radius:10px;white-space:nowrap;">↻ Sync Now</button>
-            </div>
-
-            <div id="psSyncAuthBox" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.08);">
-                <div class="form-group full-width"><label>Supabase Email</label><input type="email" id="psSyncEmail" placeholder="you@example.com"></div>
-                <div class="form-group full-width" style="margin-top:8px;"><label>Supabase Password</label><input type="password" id="psSyncPass" placeholder="••••••••"></div>
-                <div style="display:flex;gap:8px;margin-top:10px;">
-                    <button type="button" class="btn-primary" id="psSyncLoginBtn" style="padding:9px;">Sign In</button>
-                    <button type="button" class="btn-outline" id="psSyncLogoutBtn" style="display:none;border-radius:10px;">Sign Out</button>
-                    <button type="button" class="btn-outline" id="psSyncPushCatalogBtn" style="display:none;border-radius:10px;white-space:nowrap;">Link Matches</button>
-                </div>
-            </div>
-
-            <div id="psSyncConflictsBox" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid rgba(251,191,36,0.3);">
-                <div style="font-size:11px;font-weight:800;color:#fbbf24;margin-bottom:6px;">⚠️ MANUAL OVERWRITE PROTECTION (RESOLVE CONFLICTS)</div>
-                <div id="psSyncConflictsList" style="display:flex;flex-direction:column;gap:8px;"></div>
-            </div>
-        </div>
-    </div>
-
     <!-- Modern Toast Notification -->
     <div class="toast-banner" id="toastBanner"></div>
 
@@ -3689,15 +3710,6 @@
         } catch (aiModErr) {
             console.warn("AI Dashboard module fallback:", aiModErr);
         }
-        let createScannerSyncBridge = null;
-        try {
-            const syncMod = await import("./scanner-sync-adapter.js");
-            if (typeof syncMod.createScannerSyncBridge === "function") {
-                createScannerSyncBridge = syncMod.createScannerSyncBridge;
-            }
-        } catch (syncModErr) {
-            console.warn("Scanner Sync module optional fallback:", syncModErr);
-        }
         let createPitchReportTool = () => ({ refresh: () => {} });
         try {
             const prMod = await import("./pitch-report-ui.js");
@@ -3706,6 +3718,18 @@
             }
         } catch (prModErr) {
             console.warn("Pitch Report UI module fallback:", prModErr);
+        }
+        let CricketOcrPipeline = null;
+        let createOcrReviewController = null;
+        try {
+            const [ocrPipeMod, ocrRevMod] = await Promise.all([
+                import("./ocr/ocr-pipeline.js"),
+                import("./ocr/ocr-review-ui.js")
+            ]);
+            CricketOcrPipeline = ocrPipeMod.CricketOcrPipeline || null;
+            createOcrReviewController = ocrRevMod.createOcrReviewController || null;
+        } catch (ocrModErr) {
+            console.warn("Cricket OCR module load warning:", ocrModErr);
         }
 
         const firebaseConfig = {
@@ -4036,103 +4060,6 @@
             return terms;
         }
 
-        let scannerSyncBridge = null;
-        if (typeof createScannerSyncBridge === "function") {
-            const syncModal = document.getElementById('scannerSyncModal');
-            const syncBtn = document.getElementById('scannerSyncBtn');
-            const renderSyncUI = (st) => {
-                if (syncBtn) {
-                    if (st.syncState === 'conflict') {
-                        syncBtn.textContent = `⚠️ Sync (${st.pendingConflicts.length})`;
-                        syncBtn.style.color = '#fbbf24';
-                        syncBtn.style.borderColor = 'rgba(251,191,36,0.5)';
-                    } else if (st.syncState === 'connected') {
-                        syncBtn.textContent = '📡 Live';
-                        syncBtn.style.color = '#4ade80';
-                        syncBtn.style.borderColor = 'rgba(74,222,128,0.45)';
-                    } else if (st.syncState === 'syncing') {
-                        syncBtn.textContent = '📡 Syncing...';
-                    } else {
-                        syncBtn.textContent = '📡 Sync';
-                        syncBtn.style.color = '#38bdf8';
-                        syncBtn.style.borderColor = 'rgba(56,189,248,0.4)';
-                    }
-                }
-                const banner = document.getElementById('psSyncStatusBanner');
-                if (banner) {
-                    const email = st.session?.user?.email;
-                    banner.textContent = email
-                        ? `Connected (${email}) • Status: ${st.syncState.toUpperCase()}${st.lastSyncAt ? ` • Last: ${new Date(st.lastSyncAt).toLocaleTimeString()}` : ''}`
-                        : (st.configured ? 'Supabase configured — sign in below to enable automatic live sync.' : 'Enter your Supabase URL & public Anon Key to connect PitchStats Scanner.');
-                }
-                const signedIn = Boolean(st.session?.user);
-                const loBtn = document.getElementById('psSyncLogoutBtn');
-                const pushBtn = document.getElementById('psSyncPushCatalogBtn');
-                if (loBtn) loBtn.style.display = signedIn ? 'inline-block' : 'none';
-                if (pushBtn) pushBtn.style.display = signedIn ? 'inline-block' : 'none';
-
-                const cBox = document.getElementById('psSyncConflictsBox');
-                const cList = document.getElementById('psSyncConflictsList');
-                if (cBox && cList) {
-                    cBox.style.display = st.pendingConflicts.length > 0 ? 'block' : 'none';
-                    cList.innerHTML = st.pendingConflicts.map(c => `
-                        <div style="background:rgba(7,8,11,0.8);border:1px solid rgba(251,191,36,0.3);border-radius:9px;padding:8px;">
-                            <div style="font-size:11.5px;font-weight:700;color:#f8fafc;">${(c.existingMatch.team1 || 'T1')} vs ${(c.existingMatch.team2 || 'T2')} (${c.innKey === 'inn2' ? '2nd' : '1st'} Inn)</div>
-                            <div style="font-size:10.5px;color:#94a3b8;margin:3px 0 7px;">Manual players exist. Overwrite with verified Scanner data?</div>
-                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                                <button type="button" class="btn-primary" style="padding:6px;font-size:11px;" data-ps-acc="${c.record.id}">Accept Scanner</button>
-                                <button type="button" class="btn-outline" style="padding:6px;font-size:11px;border-radius:8px;" data-ps-keep="${c.record.id}">Keep Manual</button>
-                            </div>
-                        </div>
-                    `).join('');
-                    cList.querySelectorAll('[data-ps-acc]').forEach(b => b.addEventListener('click', () => scannerSyncBridge.resolveConflict(b.getAttribute('data-ps-acc'), 'accept_scanner')));
-                    cList.querySelectorAll('[data-ps-keep]').forEach(b => b.addEventListener('click', () => scannerSyncBridge.resolveConflict(b.getAttribute('data-ps-keep'), 'keep_manual')));
-                }
-            };
-
-            scannerSyncBridge = createScannerSyncBridge({
-                db, collection, addDoc, updateDoc, doc, serverTimestamp,
-                getIsAdmin: () => isAdmin,
-                getAllMatches: () => allMatches,
-                showToast,
-                onStatusChange: renderSyncUI
-            });
-
-            syncBtn?.addEventListener('click', () => {
-                const cfg = scannerSyncBridge.loadCfg();
-                document.getElementById('psSyncUrl').value = cfg.supabaseUrl || '';
-                document.getElementById('psSyncKey').value = cfg.supabaseAnonKey || '';
-                syncModal.style.display = 'flex';
-                pushAppState('scannerSyncModal');
-            });
-            document.getElementById('closeScannerSyncBtn')?.addEventListener('click', () => { syncModal.style.display = 'none'; });
-            syncModal?.addEventListener('click', (e) => { if (e.target === syncModal) syncModal.style.display = 'none'; });
-            document.getElementById('psSyncSaveCfgBtn')?.addEventListener('click', async () => {
-                const url = document.getElementById('psSyncUrl').value.trim();
-                const key = document.getElementById('psSyncKey').value.trim();
-                if (key.includes('service_role')) return showToast('Never paste service_role key!');
-                scannerSyncBridge.saveCfg({ supabaseUrl: url, supabaseAnonKey: key, autoApplyToFirestore: true });
-                await scannerSyncBridge.connect();
-                showToast('Scanner Sync config saved');
-            });
-            document.getElementById('psSyncLoginBtn')?.addEventListener('click', async () => {
-                try {
-                    await scannerSyncBridge.signIn(document.getElementById('psSyncEmail').value.trim(), document.getElementById('psSyncPass').value);
-                    showToast('Connected to PitchStats Scanner!');
-                } catch (e) { showToast('Supabase login failed: ' + e.message); }
-            });
-            document.getElementById('psSyncLogoutBtn')?.addEventListener('click', async () => {
-                await scannerSyncBridge.signOut();
-                showToast('Disconnected Scanner Sync');
-            });
-            document.getElementById('psSyncPullBtn')?.addEventListener('click', () => scannerSyncBridge.pullAndSyncNow(false));
-            document.getElementById('psSyncPushCatalogBtn')?.addEventListener('click', async () => {
-                try { await scannerSyncBridge.pushFirestoreMatchesCatalog(); }
-                catch (e) { showToast(e.message); }
-            });
-            scannerSyncBridge.connect();
-        }
-
         onAuthStateChanged(auth, (user) => {
             isAdmin = !!user;
             authBtn.innerText = isAdmin ? "Logout" : "Admin Login";
@@ -4141,7 +4068,6 @@
                 el.style.display = isAdmin ? 'flex' : 'none';
             });
             applyFiltersAndRender();
-            if (isAdmin && scannerSyncBridge) scannerSyncBridge.pullAndSyncNow(true);
         });
 
         authBtn.addEventListener('click', () => {
@@ -4460,12 +4386,14 @@
 
                 <div class="crex-live-metric">
                     <span>Econ: <strong class="c-bowl-econ">-</strong></span>
-                    <span style="color:#64748b;font-size:9.5px;">Live calculated</span>
+                    <span class="c-bowl-extras-lbl" style="color:#64748b;font-size:9.5px;">${(data.wd !== undefined || data.nb !== undefined) ? `<span class="crex-extras-pill">WD: ${data.wd ?? 0} • NB: ${data.nb ?? 0}</span>` : 'Live calculated'}</span>
                 </div>
             `;
 
             const victims = [...initialVictims];
             card.dataset.dismissals = JSON.stringify(victims);
+            if (data.wd !== undefined && data.wd !== null && data.wd !== '') card.dataset.wd = String(data.wd);
+            if (data.nb !== undefined && data.nb !== null && data.nb !== '') card.dataset.nb = String(data.nb);
 
             const refreshEcon = () => {
                 const rVal = card.querySelector('.c-bowl-r').value;
@@ -4680,381 +4608,12 @@
             });
         }
 
-        // Zero-Storage Free OCR (Tesseract.js v5 + v4 fallback) with Multi-SS Order & Overlap Merge
-        let tesseractPromise = null;
-        function loadScriptWithFallback(urls) {
-            return new Promise((resolve, reject) => {
-                let idx = 0;
-                const tryNext = () => {
-                    if (idx >= urls.length) {
-                        reject(new Error('OCR script blocked or offline'));
-                        return;
-                    }
-                    const sc = document.createElement('script');
-                    sc.src = urls[idx++];
-                    sc.async = true;
-                    sc.onload = () => resolve(true);
-                    sc.onerror = () => tryNext();
-                    document.head.appendChild(sc);
-                };
-                tryNext();
-            });
+        // =========================================================
+        // UPGRADED CRICKET-AWARE OFFLINE OCR ENGINE INTEGRATION
+        // =========================================================
+        function normalizePlayerKeyForDup(name) {
+            return String(name || '').toLowerCase().replace(/\((c|wk|c&wk|c\/wk|sub|imp)\)/gi, '').replace(/[^a-z]/g, '').trim();
         }
-
-        async function loadTesseract() {
-            if (window.Tesseract) return window.Tesseract;
-            if (tesseractPromise) return tesseractPromise;
-            tesseractPromise = (async () => {
-                await loadScriptWithFallback([
-                    'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',
-                    'https://unpkg.com/tesseract.js@5/dist/tesseract.min.js',
-                    'https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js'
-                ]);
-                if (!window.Tesseract) throw new Error('OCR engine unavailable');
-                return window.Tesseract;
-            })().catch(err => {
-                tesseractPromise = null;
-                throw err;
-            });
-            return tesseractPromise;
-        }
-
-        async function runOcrOnCanvas(T, canvas, onProgress) {
-            // Try v5 createWorker('eng') first, then v4/fallback options
-            if (typeof T.createWorker === 'function') {
-                try {
-                    const worker = await T.createWorker('eng', 1, {
-                        logger: (m) => {
-                            if (m?.status === 'recognizing text' && typeof m.progress === 'number' && onProgress) {
-                                onProgress(Math.round(m.progress * 100));
-                            }
-                        }
-                    });
-                    const res = await worker.recognize(canvas);
-                    await worker.terminate();
-                    return res?.data?.text || '';
-                } catch (e1) {
-                    const worker = await T.createWorker();
-                    await worker.loadLanguage('eng');
-                    await worker.initialize('eng');
-                    const res = await worker.recognize(canvas);
-                    await worker.terminate();
-                    return res?.data?.text || '';
-                }
-            }
-            if (typeof T.recognize === 'function') {
-                const res = await T.recognize(canvas, 'eng');
-                return res?.data?.text || '';
-            }
-            throw new Error('Unsupported Tesseract API');
-        }
-
-        async function decodeImageSource(file) {
-            if (typeof createImageBitmap === 'function') {
-                try {
-                    return await createImageBitmap(file);
-                } catch (e) {}
-            }
-            return new Promise((resolve, reject) => {
-                const url = URL.createObjectURL(file);
-                const img = new Image();
-                img.onload = () => {
-                    URL.revokeObjectURL(url);
-                    resolve(img);
-                };
-                img.onerror = () => {
-                    URL.revokeObjectURL(url);
-                    reject(new Error('Image read error'));
-                };
-                img.src = url;
-            });
-        }
-
-        async function preprocessImageInMemory(file) {
-            const source = await decodeImageSource(file);
-            try {
-                const srcW = source.width || source.naturalWidth || 0;
-                const srcH = source.height || source.naturalHeight || 0;
-                if (!srcW || !srcH) throw new Error('Empty image dimensions');
-
-                const cropTop = srcH > srcW * 1.65 ? Math.round(srcH * 0.34) : 0;
-                const cropH = Math.max(1, srcH - cropTop);
-                const scale = srcW < 900 ? 1.8 : 1.3;
-                const canvas = document.createElement('canvas');
-                canvas.width = Math.min(2600, Math.max(1, Math.round(srcW * scale)));
-                canvas.height = Math.min(3600, Math.max(1, Math.round(cropH * scale)));
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(source, 0, cropTop, srcW, cropH, 0, 0, canvas.width, canvas.height);
-
-                try {
-                    const idata = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                    const d = idata.data;
-                    for (let i = 0; i < d.length; i += 4) {
-                        const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-                        const inv = 255 - gray;
-                        const hi = inv > 120 ? Math.min(255, (inv - 120) * 1.65 + 128) : Math.max(0, (inv - 120) * 1.2 + 128);
-                        d[i] = d[i + 1] = d[i + 2] = hi;
-                    }
-                    ctx.putImageData(idata, 0, 0);
-                } catch (e) {
-                    // Fallback if canvas pixel read is restricted
-                }
-                return canvas;
-            } finally {
-                if (typeof source.close === 'function') source.close();
-            }
-        }
-
-        function cleanOcrNum(tok) {
-            return String(tok || '')
-                .replace(/[oO]/g, '0')
-                .replace(/[lI|!]/g, '1')
-                .replace(/[^0-9.]/g, '');
-        }
-
-        function normalizePlayerKey(name) {
-            return String(name || '')
-                .toLowerCase()
-                .replace(/\((c|wk|c&wk|sub|imp)\)/gi, '')
-                .replace(/[^a-z]/g, '')
-                .trim();
-        }
-
-        function isNoiseHeaderOrFooterLine(line) {
-            const l = String(line || '').trim().toLowerCase();
-            if (!l) return true;
-            if (/^(fall of wickets|fow|extras|total|did not bat|scorecard|summary|commentary|powerplay|partnership|innings|over|overs|info|live|squads|highlights|won by|match tied|super over)/i.test(l)) return true;
-            if (/^(b\s+\d+|lb\s+\d+|w\s+\d+|nb\s+\d+|p\s+\d+)/i.test(l)) return true;
-            if (/^\d+\s*-\s*\d+\s*\(\d+\.\d+\)/.test(l)) return true; // FOW lines like "5 - 1 (0.4)"
-            return false;
-        }
-
-        function isDismissalLine(line) {
-            const l = String(line || '').trim().toLowerCase();
-            return /^(not out|retired hurt|retired out|run out|b\s+|c\s+|lbw|st\s+|hit wicket|handled the ball|obstructing)/i.test(l);
-        }
-
-        function cleanPlayerNameForMatch(raw) {
-            return String(raw || '')
-                .replace(/\((c|wk|c&wk|sub|imp)\)/gi, '')
-                .replace(/[→←•*]+/g, '')
-                .replace(/[^A-Za-z .'-]/g, ' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-        }
-
-        function parseDismissalInfo(line, batterName = '') {
-            const raw = String(line || '').trim();
-            const low = raw.toLowerCase();
-            if (!low) return null;
-            if (/\bnot out\b/i.test(low)) {
-                return { dismissalMode: 'not_out', status: 'not_out', bowler: '', dismissalText: 'not out' };
-            }
-            if (/\bretired\s*hurt\b/i.test(low)) {
-                return { dismissalMode: 'retired_hurt', status: 'retired_hurt', bowler: '', dismissalText: 'retired hurt' };
-            }
-            if (/\brun\s*out\b/i.test(low)) {
-                return { dismissalMode: 'run_out', status: 'out', runOut: true, bowler: '', dismissalText: raw };
-            }
-            // "c Fielder b Bowler" or "c & b Bowler"
-            const cbMatch = raw.match(/\bc\s*(?:&|and)?\s*b\s+([A-Za-z .'-]{2,35})/i);
-            if (cbMatch) {
-                const bowl = cleanPlayerNameForMatch(cbMatch[1]);
-                return { dismissalMode: 'out', status: 'out', bowler: bowl, dismissalText: raw };
-            }
-            const cMatch = raw.match(/\bc\s+[A-Za-z .'-]{2,35}?\s+b\s+([A-Za-z .'-]{2,35})/i);
-            if (cMatch) {
-                const bowl = cleanPlayerNameForMatch(cMatch[1]);
-                return { dismissalMode: 'out', status: 'out', bowler: bowl, dismissalText: raw };
-            }
-            // "b Bowler" / "lbw b Bowler" / "st Fielder b Bowler"
-            const bMatch = raw.match(/\b(?:lbw\s+)?(?:st\s+[A-Za-z .'-]+?\s+)?b\s+([A-Za-z .'-]{2,35})/i);
-            if (bMatch) {
-                const bowl = cleanPlayerNameForMatch(bMatch[1]);
-                return { dismissalMode: 'out', status: 'out', bowler: bowl, dismissalText: raw };
-            }
-            return null;
-        }
-
-        function extractTotalAndOversFromOcrText(text) {
-            const raw = String(text || '');
-            // Match patterns like "Total 180-10 (20.0)" or "180/10 (20.0)" or "203-4 (15.4)"
-            const m = raw.match(/(?:total\s*)?(\d{2,3})\s*[-\/]\s*(\d{1,2})\s*\(\s*(\d{1,2}\.[0-5])\s*\)/i);
-            if (!m) return null;
-            return {
-                runs: parseInt(m[1], 10),
-                wkts: parseInt(m[2], 10),
-                overs: parseFloat(m[3])
-            };
-        }
-
-        function isValidPlayerName(name) {
-            const s = String(name || '').trim();
-            if (s.length < 3 || s.length > 34) return false;
-            if (/^(batter|bowler|extras|total|did not bat|scorecard|info|live|squads|overs|highlights)$/i.test(s)) return false;
-            return /^[A-Za-z][A-Za-z .'-]{2,33}$/.test(s);
-        }
-
-        function parseScorecardFromOcrText(text) {
-            const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-            const batters = [];
-            const bowlers = [];
-            const dismissalMap = new Map();
-
-            let section = 'bat';
-            let pendingBatter = null;
-            const totalMeta = extractTotalAndOversFromOcrText(text);
-
-            for (let idx = 0; idx < lines.length; idx++) {
-                const line = lines[idx];
-
-                if (/\bbowler\b/i.test(line) && /\b(o|m|r|w|er|econ)\b/i.test(line)) {
-                    section = 'bowl';
-                    pendingBatter = null;
-                    continue;
-                }
-                if (/^(bowling|bowlers)$/i.test(line)) {
-                    section = 'bowl';
-                    pendingBatter = null;
-                    continue;
-                }
-                if (/\bbatter\b/i.test(line) && /\b(r|b|4s|6s|sr)\b/i.test(line)) {
-                    section = 'bat';
-                    continue;
-                }
-                if (/^(fall of wickets|fow|did not bat)/i.test(line)) {
-                    section = 'ignore';
-                    pendingBatter = null;
-                    continue;
-                }
-                if (/^(extras|total)\b/i.test(line)) {
-                    pendingBatter = null;
-                    continue;
-                }
-                if (isNoiseHeaderOrFooterLine(line)) {
-                    continue;
-                }
-
-                // Dismissal sub-line under a batter (CREX/Cricbuzz format)
-                if (section === 'bat' && (isDismissalLine(line) || /\bb\s+[A-Za-z]/i.test(line)) && pendingBatter) {
-                    const info = parseDismissalInfo(line, pendingBatter.name);
-                    if (info) {
-                        pendingBatter.dismissalMode = info.dismissalMode;
-                        if (info.status) pendingBatter.status = info.status;
-                        if (info.runOut) pendingBatter.runOut = true;
-                        if (info.dismissalMode === 'retired_hurt') pendingBatter.retiredHurt = true;
-                        if (info.dismissalText) pendingBatter.dismissalText = info.dismissalText;
-                        if (info.bowler) {
-                            pendingBatter.dismissedBy = info.bowler;
-                            const bKey = normalizePlayerKey(info.bowler);
-                            if (bKey) {
-                                if (!dismissalMap.has(bKey)) dismissalMap.set(bKey, []);
-                                dismissalMap.get(bKey).push(pendingBatter.name);
-                            }
-                        }
-                    }
-                    continue;
-                }
-
-                if (section === 'ignore') continue;
-
-                const tokens = line.split(/\s+/).filter(Boolean);
-                if (tokens.length < 4) continue;
-
-                // Separate leading name tokens from trailing numeric columns
-                const numTokens = [];
-                let cut = tokens.length;
-                for (let k = tokens.length - 1; k >= 0; k--) {
-                    const rawTok = tokens[k];
-                    if (/^[<>→←•*]+$/.test(rawTok)) {
-                        cut = k;
-                        continue;
-                    }
-                    const cleaned = cleanOcrNum(rawTok);
-                    if (/^\d+(\.\d+)?$/.test(cleaned)) {
-                        numTokens.unshift(cleaned);
-                        cut = k;
-                        if (numTokens.length >= 6) break;
-                    } else if (numTokens.length >= 4) {
-                        break;
-                    } else if (numTokens.length > 0) {
-                        break;
-                    }
-                }
-
-                if (numTokens.length < 4) continue;
-
-                let namePart = cleanPlayerNameForMatch(tokens.slice(0, cut).join(' '));
-                if (!isValidPlayerName(namePart) && idx > 0) {
-                    const prev = cleanPlayerNameForMatch(lines[idx - 1]);
-                    if (isValidPlayerName(prev) && !isDismissalLine(prev)) {
-                        namePart = prev;
-                    }
-                }
-                if (!isValidPlayerName(namePart)) continue;
-
-                const hasDecimalRateAtEnd = numTokens.length >= 5 && /^\d+\.\d+$/.test(numTokens[numTokens.length - 1]);
-                const coreNums = hasDecimalRateAtEnd ? numTokens.slice(0, -1) : numTokens.slice(0, 4);
-                if (coreNums.length < 4) continue;
-
-                const n0 = parseFloat(coreNums[0]);
-                const n1 = parseInt(coreNums[1], 10);
-                const n2 = parseInt(coreNums[2], 10);
-                const n3 = parseInt(coreNums[3], 10);
-
-                // Strict bowling detection: requires section==='bowl' OR (decimal over like 4.0/3.2 + SR/ER)
-                const hasDecimalOver = /^\d+\.[0-5]$/.test(coreNums[0]);
-                const looksLikeBowler = section === 'bowl' || (
-                    hasDecimalRateAtEnd && hasDecimalOver && n0 <= 50 && n3 <= 10
-                );
-
-                if (looksLikeBowler) {
-                    if (!Number.isNaN(n0) && !Number.isNaN(n2) && !Number.isNaN(n3) && n0 > 0 && n0 <= 50 && n3 <= 10) {
-                        const bKey = normalizePlayerKey(namePart);
-                        const victims = dismissalMap.get(bKey) || [];
-                        bowlers.push({
-                            name: namePart,
-                            o: n0,
-                            m: Number.isNaN(n1) ? 0 : n1,
-                            r: n2,
-                            w: n3,
-                            bowlType: 'pace',
-                            ...(victims.length ? { dismissals: victims } : {})
-                        });
-                    }
-                    continue;
-                }
-
-                // Batting row: R, B, 4s, 6s (optional SR at end)
-                const r = parseInt(coreNums[0], 10);
-                const b = parseInt(coreNums[1], 10);
-                const f4 = parseInt(coreNums[2], 10);
-                const s6 = parseInt(coreNums[3], 10);
-                if (!Number.isNaN(r) && !Number.isNaN(b) && r <= 400 && b <= 400 && f4 <= 60 && s6 <= 60) {
-                    pendingBatter = {
-                        name: namePart,
-                        r,
-                        b,
-                        fours: Number.isNaN(f4) ? 0 : f4,
-                        sixes: Number.isNaN(s6) ? 0 : s6,
-                        dismissalMode: 'out'
-                    };
-                    batters.push(pendingBatter);
-                }
-            }
-
-            bowlers.forEach(bw => {
-                const bKey = normalizePlayerKey(bw.name);
-                const v = dismissalMap.get(bKey);
-                if (v && v.length) {
-                    const prev = Array.isArray(bw.dismissals) ? bw.dismissals : [];
-                    bw.dismissals = [...new Set([...prev, ...v])];
-                }
-            });
-
-            return { batters, bowlers, totalMeta };
-        }
-
 
         function getExistingKeysInHost(hostId) {
             const set = new Set();
@@ -5062,168 +4621,194 @@
             if (!host) return set;
             const selector = hostId.includes('Bowlers') ? '.c-bowl-name' : '.c-bat-name';
             host.querySelectorAll(selector).forEach(inp => {
-                const k = normalizePlayerKey(inp.value);
+                const k = normalizePlayerKeyForDup(inp.value);
                 if (k) set.add(k);
             });
             return set;
         }
 
+        const ocrClearBtn = document.getElementById('ocrClearCurrentInnBtn');
         const ocrTriggerBtn = document.getElementById('ocrScanTriggerBtn');
         const ocrMultiInput = document.getElementById('ocrMultiSsInput');
         const ocrStatusEl = document.getElementById('ocrScanStatus');
+        const ocrReviewDrawerEl = document.getElementById('ocrReviewDrawer');
+        const ocrReviewLastBtn = document.getElementById('ocrReviewLastBtn');
+        const ocrOfflineBadgeEl = document.getElementById('ocrOfflineBadge');
+        const ocrDownloadOfflineBtn = document.getElementById('ocrDownloadOfflineBtn');
+
+        function applyMappedRowsToActiveInnings(mapped, scanResult = null) {
+            const isInn2 = document.getElementById('pscPane2')?.style.display !== 'none';
+            const targetBatHostId = isInn2 ? 'inn2BattersRows' : 'inn1BattersRows';
+            const targetBowlHostId = isInn2 ? 'inn2BowlersRows' : 'inn1BowlersRows';
+            const m = allMatches.find(x => x.id === activePlayerMatchId);
+            const batTeam = isInn2 ? (m?.team2 || '') : (m?.team1 || '');
+            const bowlTeam = isInn2 ? (m?.team1 || '') : (m?.team2 || '');
+
+            const existingBatKeys = getExistingKeysInHost(targetBatHostId);
+            const existingBowlKeys = getExistingKeysInHost(targetBowlHostId);
+            let addedBat = 0, addedBowl = 0, skippedDups = 0;
+
+            const batHost = document.getElementById(targetBatHostId);
+            if (batHost && Array.isArray(mapped.batters)) {
+                mapped.batters.forEach(item => {
+                    const key = normalizePlayerKeyForDup(item.name);
+                    if (!key || existingBatKeys.has(key)) { skippedDups++; return; }
+                    existingBatKeys.add(key);
+                    const rowEl = createBatterRowEl(item, () => batTeam);
+                    batHost.appendChild(rowEl);
+                    attachReorderControls(rowEl, targetBatHostId);
+                    addedBat++;
+                });
+                renumberCrexOrder(targetBatHostId);
+            }
+
+            const bowlHost = document.getElementById(targetBowlHostId);
+            if (bowlHost && Array.isArray(mapped.bowlers)) {
+                mapped.bowlers.forEach(item => {
+                    const key = normalizePlayerKeyForDup(item.name);
+                    if (!key || existingBowlKeys.has(key)) { skippedDups++; return; }
+                    existingBowlKeys.add(key);
+                    const recordedRole = findBowlerRecordedType(item.name);
+                    if (recordedRole) item.bowlType = recordedRole;
+                    const rowEl = createBowlerRowEl(item, () => bowlTeam, targetBatHostId);
+                    bowlHost.appendChild(rowEl);
+                    attachReorderControls(rowEl, targetBowlHostId);
+                    addedBowl++;
+                });
+                renumberCrexOrder(targetBowlHostId);
+            }
+
+            const totalSkipped = skippedDups + (scanResult?.summary?.skippedExistingDups || 0);
+            const msgParts = [`+${addedBat} batters`, `+${addedBowl} bowlers`];
+            if (totalSkipped > 0) msgParts.push(`${totalSkipped} dups skipped`);
+            if (ocrStatusEl) ocrStatusEl.textContent = `${msgParts.join(' • ')} (SS discarded from RAM).`;
+            showToast(`Added ${addedBat}B & ${addedBowl}W`);
+        }
+
+        const ocrReviewCtrl = (createOcrReviewController && ocrReviewDrawerEl)
+            ? createOcrReviewController({
+                drawerEl: ocrReviewDrawerEl,
+                offlineBadgeEl: ocrOfflineBadgeEl,
+                offlineDownloadBtnEl: ocrDownloadOfflineBtn,
+                statusEl: ocrStatusEl,
+                onApplyMappedRows: applyMappedRowsToActiveInnings,
+                findBowlerRole: (nm) => findBowlerRecordedType(nm) || 'pace',
+                showToast
+            })
+            : null;
+
+        async function refreshOfflineOcrBadge() {
+            if (!CricketOcrPipeline || !ocrReviewCtrl) return;
+            try {
+                ocrReviewCtrl.updateOfflineBadge(await CricketOcrPipeline.getOfflineStatus());
+            } catch (e) {}
+        }
+
+        if (ocrDownloadOfflineBtn && CricketOcrPipeline) {
+            ocrDownloadOfflineBtn.addEventListener('click', async () => {
+                ocrDownloadOfflineBtn.disabled = true;
+                try {
+                    const st = await CricketOcrPipeline.downloadOfflinePack((msg) => {
+                        if (ocrStatusEl) ocrStatusEl.textContent = msg;
+                    });
+                    ocrReviewCtrl?.updateOfflineBadge(st);
+                    showToast('Offline OCR pack ready (works in Airplane Mode)');
+                } catch (err) {
+                    const msg = err?.message || 'Download failed';
+                    if (ocrStatusEl) ocrStatusEl.textContent = `Offline pack error: ${msg}`;
+                    showToast('Offline pack error: ' + msg);
+                } finally {
+                    ocrDownloadOfflineBtn.disabled = false;
+                }
+            });
+        }
+
+        if (ocrReviewLastBtn && ocrReviewCtrl) {
+            ocrReviewLastBtn.addEventListener('click', () => {
+                const prev = ocrReviewCtrl.getLastScanResult();
+                if (prev) ocrReviewCtrl.openReview(prev, false);
+            });
+        }
+
+        if (ocrClearBtn) {
+            ocrClearBtn.addEventListener('click', () => {
+                const isInn2 = document.getElementById('pscPane2')?.style.display !== 'none';
+                const batHost = document.getElementById(isInn2 ? 'inn2BattersRows' : 'inn1BattersRows');
+                const bowlHost = document.getElementById(isInn2 ? 'inn2BowlersRows' : 'inn1BowlersRows');
+                if (batHost) batHost.innerHTML = '';
+                if (bowlHost) bowlHost.innerHTML = '';
+                ocrReviewCtrl?.closeReview();
+                if (ocrStatusEl) ocrStatusEl.textContent = `Cleared ${isInn2 ? '2nd' : '1st'} innings rows — ready for fresh scan.`;
+                showToast('Innings rows cleared');
+            });
+        }
+
         if (ocrTriggerBtn && ocrMultiInput) {
             ocrTriggerBtn.addEventListener('click', () => ocrMultiInput.click());
             ocrMultiInput.addEventListener('change', async (e) => {
                 const files = Array.from(e.target.files || []);
                 if (!files.length) return;
+                if (!CricketOcrPipeline) {
+                    if (ocrStatusEl) ocrStatusEl.textContent = 'OCR modules unavailable — reload page.';
+                    showToast('OCR modules failed to load');
+                    return;
+                }
+
                 const isInn2 = document.getElementById('pscPane2')?.style.display !== 'none';
-                const targetHostId = isInn2 ? 'inn2BattersRows' : 'inn1BattersRows';
+                const targetBatHostId = isInn2 ? 'inn2BattersRows' : 'inn1BattersRows';
+                const targetBowlHostId = isInn2 ? 'inn2BowlersRows' : 'inn1BowlersRows';
                 const m = allMatches.find(x => x.id === activePlayerMatchId);
                 const batTeam = isInn2 ? (m?.team2 || '') : (m?.team1 || '');
+                const bowlTeam = isInn2 ? (m?.team1 || '') : (m?.team2 || '');
+                const scanMode = document.getElementById('ocrScanMode')?.value || 'auto';
 
                 ocrTriggerBtn.disabled = true;
-                if (ocrStatusEl) ocrStatusEl.textContent = `Scanning ${files.length} SS (memory only)...`;
+                ocrReviewCtrl?.closeReview();
+                if (ocrStatusEl) ocrStatusEl.textContent = `Starting Cricket-Aware OCR on ${files.length} screenshot(s)...`;
 
                 try {
-                    if (ocrStatusEl) ocrStatusEl.textContent = 'Loading free OCR engine...';
-                    const T = await loadTesseract();
+                    const result = await CricketOcrPipeline.scanScreenshots(files, {
+                        scanMode,
+                        format: m?.format || 'T20',
+                        knownBatRoster: getTeamSuggestedPlayers(batTeam, 'bat'),
+                        knownBowlRoster: getTeamSuggestedPlayers(bowlTeam, 'bowl'),
+                        existingBatKeys: getExistingKeysInHost(targetBatHostId),
+                        existingBowlKeys: getExistingKeysInHost(targetBowlHostId),
+                        onProgress: (msg) => { if (ocrStatusEl) ocrStatusEl.textContent = msg; }
+                    });
 
-                    const bowlTeam = isInn2 ? (m?.team1 || '') : (m?.team2 || '');
-                    const targetBowlHostId = isInn2 ? 'inn2BowlersRows' : 'inn1BowlersRows';
-                    const targetBatContId = isInn2 ? 'inn2BattersRows' : 'inn1BattersRows';
+                    await refreshOfflineOcrBadge();
+                    if (ocrReviewLastBtn) ocrReviewLastBtn.style.display = 'inline-flex';
 
-                    // Seed duplicate guards with players ALREADY in the modal so multi-scan never duplicates
-                    const seenBatKeys = getExistingKeysInHost(targetHostId);
-                    const seenBowlKeys = getExistingKeysInHost(targetBowlHostId);
-                    const mergedBatters = [];
-                    const mergedBowlers = [];
-                    let skippedDupBat = 0;
-                    let skippedDupBowl = 0;
-
-                    let detectedTotalMeta = null;
-                    const globalDismissalsByBowler = new Map();
-
-                    for (let i = 0; i < files.length; i++) {
-                        if (ocrStatusEl) ocrStatusEl.textContent = `Scanning SS ${i + 1}/${files.length}...`;
-                        const canvas = await preprocessImageInMemory(files[i]);
-                        const rawText = await runOcrOnCanvas(T, canvas, (pct) => {
-                            if (ocrStatusEl) ocrStatusEl.textContent = `SS ${i + 1}/${files.length} • ${pct}%`;
-                        });
-                        canvas.width = canvas.height = 0; // Free RAM immediately
-
-                        const { batters, bowlers, totalMeta } = parseScorecardFromOcrText(rawText);
-                        if (totalMeta && !detectedTotalMeta) detectedTotalMeta = totalMeta;
-
-                        const bowlKeySetThisBatch = new Set([
-                            ...seenBowlKeys,
-                            ...mergedBowlers.map(x => normalizePlayerKey(x.name))
-                        ]);
-
-                        batters.forEach(item => {
-                            const key = normalizePlayerKey(item.name);
-                            if (!key) return;
-                            if (item.dismissedBy) {
-                                const bk = normalizePlayerKey(item.dismissedBy);
-                                if (bk) {
-                                    if (!globalDismissalsByBowler.has(bk)) globalDismissalsByBowler.set(bk, []);
-                                    globalDismissalsByBowler.get(bk).push(item.name);
-                                }
-                            }
-                            if (seenBatKeys.has(key) || bowlKeySetThisBatch.has(key)) {
-                                skippedDupBat++;
-                                return;
-                            }
-                            seenBatKeys.add(key);
-                            mergedBatters.push(item);
-                        });
-
-                        bowlers.forEach(item => {
-                            const key = normalizePlayerKey(item.name);
-                            if (!key) return;
-                            if (Array.isArray(item.dismissals) && item.dismissals.length) {
-                                if (!globalDismissalsByBowler.has(key)) globalDismissalsByBowler.set(key, []);
-                                globalDismissalsByBowler.get(key).push(...item.dismissals);
-                            }
-                            if (seenBowlKeys.has(key)) {
-                                skippedDupBowl++;
-                                return;
-                            }
-                            seenBowlKeys.add(key);
-                            mergedBowlers.push(item);
-                        });
+                    const totalFound = result.batters.length + result.bowlers.length;
+                    if (totalFound === 0) {
+                        const skipped = result.summary?.skippedExistingDups || 0;
+                        if (ocrStatusEl) {
+                            ocrStatusEl.textContent = skipped > 0
+                                ? `All ${skipped} detected player(s) already exist in this innings.`
+                                : 'No valid batting/bowling rows detected — tap Review / Debug to inspect.';
+                        }
+                        showToast(skipped > 0 ? 'Duplicates skipped' : 'No scorecard rows detected');
+                        return;
                     }
 
-                    mergedBowlers.forEach(bw => {
-                        const bk = normalizePlayerKey(bw.name);
-                        const victims = globalDismissalsByBowler.get(bk);
-                        if (victims && victims.length) {
-                            bw.dismissals = [...new Set([...(bw.dismissals || []), ...victims])];
-                        }
-                    });
-
-                    const currentBatCount = document.getElementById(targetHostId)?.querySelectorAll('.crex-bat-row').length || 0;
-                    const maxNewBattersAllowed = Math.max(0, 11 - currentBatCount);
-                    const finalBatters = [];
-                    const spilledToBowlers = 0;
-                    mergedBatters.forEach(item => {
-                        if (finalBatters.length < maxNewBattersAllowed) {
-                            finalBatters.push(item);
-                        } else {
-                            // Likely a bowler row misread as batter (e.g. 4 0 23 2)
-                            const k = normalizePlayerKey(item.name);
-                            if (k && !seenBowlKeys.has(k)) {
-                                seenBowlKeys.add(k);
-                                mergedBowlers.push({
-                                    name: item.name,
-                                    o: item.r || 4,
-                                    m: item.b || 0,
-                                    r: item.fours || 0,
-                                    w: item.sixes || 0,
-                                    bowlType: findBowlerRecordedType(item.name) || 'pace'
-                                });
-                                }
-                        }
-                    });
-
-                    if (finalBatters.length > 0 || mergedBowlers.length > 0) {
-                        const batHost = document.getElementById(targetHostId);
-                        if (batHost && finalBatters.length > 0) {
-                            finalBatters.forEach(item => {
-                                const rowEl = createBatterRowEl(item, () => batTeam);
-                                batHost.appendChild(rowEl);
-                                attachReorderControls(rowEl, targetHostId);
-                            });
-                            renumberCrexOrder(targetHostId);
-                        }
-                        const bowlHost = document.getElementById(targetBowlHostId);
-                        if (bowlHost && mergedBowlers.length > 0) {
-                            mergedBowlers.forEach(item => {
-                                const recordedRole = findBowlerRecordedType(item.name);
-                                if (recordedRole) item.bowlType = recordedRole;
-                                const rowEl = createBowlerRowEl(item, () => bowlTeam, targetBatContId);
-                                bowlHost.appendChild(rowEl);
-                                attachReorderControls(rowEl, targetBowlHostId);
-                            });
-                            renumberCrexOrder(targetBowlHostId);
-                        }
-                        const noteParts = [
-                            `+${finalBatters.length} batters`,
-                            `+${mergedBowlers.length} bowlers`
-                        ];
-                        if (spilledToBowlers > 0) noteParts.push(`${spilledToBowlers} routed to bowlers`);
-                        if (skippedDupBat + skippedDupBowl > 0) noteParts.push(`${skippedDupBat + skippedDupBowl} dups skipped`);
-                        if (ocrStatusEl) ocrStatusEl.textContent = `${noteParts.join(' • ')} (SS discarded). Verify values.`;
-                        showToast(`Added ${finalBatters.length}B & ${mergedBowlers.length}W (no duplicates)`);
+                    if (result.summary.allHighConfidence && result.inningsWarnings.length === 0) {
+                        const mapped = CricketOcrPipeline.mapToPitchStatsSchema(result, {
+                            findBowlerRole: (nm) => findBowlerRecordedType(nm) || 'pace'
+                        });
+                        applyMappedRowsToActiveInnings(mapped, result);
+                        ocrReviewCtrl?.openReview(result, true);
                     } else {
-                        if (ocrStatusEl) ocrStatusEl.textContent = skippedDupBat + skippedDupBowl > 0
-                            ? 'All detected players already in list (no duplicates added).'
-                            : 'No scorecard lines detected — try clearer/cropped SS or add manually.';
-                        showToast(skippedDupBat + skippedDupBowl > 0 ? 'Duplicates skipped' : 'No scorecard rows detected');
+                        if (ocrStatusEl) {
+                            ocrStatusEl.textContent = `Detected ${result.batters.length}B / ${result.bowlers.length}W (${result.summary.highCount} High, ${result.summary.mediumCount} Check, ${result.summary.lowCount} Fix) — review below.`;
+                        }
+                        ocrReviewCtrl?.openReview(result, false);
+                        showToast('Review highlighted OCR fields before applying');
                     }
                 } catch (err) {
-                    const reason = err?.message || 'network/CSP block';
-                    if (ocrStatusEl) ocrStatusEl.textContent = `OCR failed (${reason}) — manual entry ready.`;
-                    showToast('OCR failed: ' + reason);
+                    const reason = err?.message || 'OCR error';
+                    if (ocrStatusEl) ocrStatusEl.textContent = `OCR error: ${reason}`;
+                    showToast('OCR error: ' + reason);
                 } finally {
                     ocrMultiInput.value = '';
                     ocrTriggerBtn.disabled = false;
@@ -5305,6 +4890,8 @@
                 if (mRaw !== '') entry.m = Math.max(0, parseInt(mRaw, 10) || 0);
                 if (rRaw !== '') entry.r = Math.max(0, parseInt(rRaw, 10) || 0);
                 if (wRaw !== '') entry.w = Math.max(0, parseInt(wRaw, 10) || 0);
+                if (row.dataset.wd !== undefined && row.dataset.wd !== '') entry.wd = Math.max(0, parseInt(row.dataset.wd, 10) || 0);
+                if (row.dataset.nb !== undefined && row.dataset.nb !== '') entry.nb = Math.max(0, parseInt(row.dataset.nb, 10) || 0);
                 out.push(entry);
             });
             return out;
@@ -5314,6 +4901,25 @@
             const batters = Array.isArray(inn?.batters) ? inn.batters : [];
             const bowlers = Array.isArray(inn?.bowlers) ? inn.bowlers : [];
             if (batters.length === 0 && bowlers.length === 0) return '';
+
+            const bowlerNames = bowlers
+                .map(bw => String(bw?.name || '').trim())
+                .filter(nm => nm && nm !== 'Bowler');
+
+            const matchBowlerDisplay = (rawBowlName) => {
+                const clean = String(rawBowlName || '').trim();
+                if (!clean) return '';
+                const cLow = clean.toLowerCase();
+                const exact = bowlerNames.find(bn => bn.toLowerCase() === cLow);
+                if (exact) return exact;
+                const parts = cLow.split(/\s+/).filter(Boolean);
+                const last = parts[parts.length - 1] || '';
+                if (last.length >= 4) {
+                    const fuzzy = bowlerNames.find(bn => bn.toLowerCase().includes(last));
+                    if (fuzzy) return fuzzy;
+                }
+                return clean;
+            };
 
             // Map each dismissed batter name -> list of bowlers who dismissed them
             const outByMap = new Map();
@@ -5325,7 +4931,7 @@
                     const vKey = String(vic || '').trim().toLowerCase();
                     if (!vKey) return;
                     if (!outByMap.has(vKey)) outByMap.set(vKey, []);
-                    outByMap.get(vKey).push(bName);
+                    if (!outByMap.get(vKey).includes(bName)) outByMap.get(vKey).push(bName);
                 });
             });
 
@@ -5347,18 +4953,27 @@
                                     const f4Disp = (b.fours !== undefined && b.fours !== null) ? b.fours : '-';
                                     const s6Disp = (b.sixes !== undefined && b.sixes !== null) ? b.sixes : '-';
                                     const srDisp = calcStrikeRate(b.r, b.b);
-                                    const matchedBowlers = outByMap.get(rawBatName.toLowerCase()) || [];
+                                    const matchedBowlers = [...(outByMap.get(rawBatName.toLowerCase()) || [])];
+                                    if (b.dismissedBy) {
+                                        const resolved = matchBowlerDisplay(b.dismissedBy);
+                                        if (resolved && !matchedBowlers.includes(resolved)) matchedBowlers.push(resolved);
+                                    }
                                     let statusSub = '';
                                     const bMode = normalizeBatterDismissalMode(b);
                                     const isNotOut = bMode === 'not_out';
                                     if (isNotOut) {
-                                        statusSub = '<span class="crex-notout-tag" title="Not Out">⭐</span>';
+                                        statusSub = '<span class="crex-notout-tag" title="Not Out">⭐ NOT OUT</span>';
                                     } else if (bMode === 'run_out') {
-                                        statusSub = `<div style="font-size:9px;color:#fdba74;font-weight:700;">RUN OUT</div>`;
+                                        const roNote = b.dismissalText ? ` (${String(b.dismissalText).replace(/</g, '&lt;')})` : '';
+                                        statusSub = `<div style="font-size:9px;color:#fdba74;font-weight:700;">RUN OUT${roNote}</div>`;
                                     } else if (bMode === 'retired_hurt') {
                                         statusSub = `<div style="font-size:9px;color:#c4b5fd;font-weight:700;">RETIRED HURT</div>`;
                                     } else if (matchedBowlers.length > 0) {
                                         statusSub = `<div style="font-size:9px;color:#fde68a;font-weight:700;">b ${matchedBowlers.map(bn => bn.replace(/</g, '&lt;')).join(', ')}</div>`;
+                                    } else if (b.dismissalText) {
+                                        statusSub = `<div style="font-size:9px;color:#fca5a5;font-weight:700;">${String(b.dismissalText).replace(/</g, '&lt;')}</div>`;
+                                    } else {
+                                        statusSub = `<div style="font-size:9px;color:#94a3b8;font-weight:700;">OUT</div>`;
                                     }
                                     return `<tr>
                                         <td>${rawBatName.replace(/</g, '&lt;')}${isNotOut ? statusSub : ''}${!isNotOut ? statusSub : ''}</td>
@@ -5448,6 +5063,8 @@
             hydrateCrexContainers(m);
             setPscInningsTab(1);
             document.getElementById('playerScorecardModal').style.display = 'flex';
+            ocrReviewCtrl?.closeReview();
+            refreshOfflineOcrBadge();
             pushAppState('playerScorecardModal');
         };
 
